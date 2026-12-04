@@ -1,0 +1,20 @@
+name: converter_bridge
+description: Dart facade over the Rust conversion core (flutter_rust_bridge).
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.7.0
+  flutter: ">=3.29.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  # Keep identical to `flutter_rust_bridge` in crates/converter_bridge/Cargo.toml
+  # and to the installed flutter_rust_bridge_codegen.
+  flutter_rust_bridge: 2.11.1
+  logging: ^1.3.0
+  converter_logging:
+  converter_platform:
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

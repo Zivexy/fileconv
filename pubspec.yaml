@@ -1,0 +1,13 @@
+name: converter_workspace
+description: Dart/Flutter workspace root for the file converter monorepo.
+publish_to: none
+environment:
+  sdk: ^3.7.0
+workspace:
+  - apps/converter_app
+  - packages/converter_logging
+  - packages/converter_platform
+  - packages/converter_storage
+  - packages/converter_bridge
+  - packages/converter_tasks
+  - packages/converter_preview

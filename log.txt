@@ -1,0 +1,26 @@
+[zivexy@archlinux fileconv]$ flutter doctor --android-licenses
+Android sdkmanager not found. Update to the latest Android SDK and ensure that
+the cmdline-tools are installed to resolve this.
+[zivexy@archlinux fileconv]$ flutter doctor
+Doctor summary (to see all details, run flutter doctor -v):
+[✓] Flutter (Channel stable, 3.50.1, on Arch Linux 7.3.6-arch1-1, locale
+    en_US.UTF-8)
+[!] Android toolchain - develop for Android devices (Android SDK version 36.0.0)
+    ✗ cmdline-tools component is missing.
+      Try installing or updating Android Studio.
+      Alternatively, download the tools from
+      https://developer.android.com/studio#command-line-tools-only and make sure
+      to set the ANDROID_HOME environment variable.
+      See https://developer.android.com/studio/command-line for more details.
+    ✗ Android license status unknown.
+      Run `flutter doctor --android-licenses` to accept the SDK licenses.
+      See https://flutter.dev/to/linux-android-setup for more details.
+[✗] Chrome - develop for the web (Cannot find Chrome executable at
+    google-chrome)
+    ! Cannot find Chrome. Try setting CHROME_EXECUTABLE to a Chrome executable.
+[✓] Linux toolchain - develop for Linux desktop
+[✓] Connected device (1 available)
+[✓] Network resources
+
+! Doctor found issues in 2 categories.
+

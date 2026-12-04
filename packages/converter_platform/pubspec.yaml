@@ -1,0 +1,16 @@
+name: converter_platform
+description: Dart side of the Platform Abstraction Layer (Windows / Linux / Android).
+publish_to: none
+resolution: workspace
+environment:
+  sdk: ^3.7.0
+  flutter: ">=3.29.0"
+dependencies:
+  flutter:
+    sdk: flutter
+  path: ^1.9.0
+  path_provider: ^2.1.5
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^5.0.0

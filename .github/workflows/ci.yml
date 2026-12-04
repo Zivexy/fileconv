@@ -1,0 +1,43 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  rust:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+      - uses: Swatinem/rust-cache@v2
+      - run: cargo fmt --all -- --check
+      - run: cargo clippy --workspace --all-targets -- -D warnings
+      - run: cargo test --workspace
+
+  dart:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - run: cargo install flutter_rust_bridge_codegen --version 2.11.1 --locked
+      - run: flutter pub get
+      - run: ./scripts/codegen.sh
+      - run: flutter analyze
+      - run: flutter test
+        working-directory: packages/converter_logging
+      - run: flutter test
+        working-directory: packages/converter_storage
+      - run: flutter test
+        working-directory: packages/converter_tasks
+      - run: flutter test
+        working-directory: packages/converter_preview

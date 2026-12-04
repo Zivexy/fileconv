@@ -1,0 +1,5 @@
+# Run from the repository root:  flutter_rust_bridge_codegen generate
+rust_input: crate::api
+rust_root: crates/converter_bridge/
+dart_output: packages/converter_bridge/lib/src/rust
+dart_root: packages/converter_bridge

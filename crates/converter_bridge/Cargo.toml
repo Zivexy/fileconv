@@ -1,0 +1,19 @@
+[package]
+name = "converter_bridge"
+description = "flutter_rust_bridge API over converter_core."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[lib]
+crate-type = ["cdylib", "staticlib", "rlib"]
+
+[dependencies]
+converter_core = { path = "../converter_core" }
+# Keep this version identical to `flutter_rust_bridge` in packages/converter_bridge/pubspec.yaml
+# and to the installed flutter_rust_bridge_codegen.
+flutter_rust_bridge = "=2.11.1"
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(frb_expand)'] }

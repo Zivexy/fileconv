@@ -1,0 +1,44 @@
+# Rust
+target/
+
+# Dart / Flutter
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+build/
+*.iml
+.idea/
+.vscode/
+.packages
+.pub-cache/
+
+# Drift / build_runner (воссоздаётся командой ./scripts/codegen.sh)
+**/*.g.dart
+**/*.freezed.dart
+
+# Android
+**/android/.gradle/
+**/android/.kotlin/
+**/android/app/.cxx/
+**/android/local.properties
+**/android/key.properties
+**/android/captures/
+**/android/gradle-wrapper.jar
+*.jks
+*.keystore
+
+# Linux / Windows: временные файлы Flutter
+**/linux/flutter/ephemeral/
+**/windows/flutter/ephemeral/
+
+# Данные и логи приложения
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+logs/
+*.log
+
+# Секреты и прочее
+.env
+.DS_Store
+Thumbs.db

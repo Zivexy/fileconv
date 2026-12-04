@@ -1,0 +1,22 @@
+[package]
+name = "converter_core"
+description = "Conversion Core: format detection, registries, planner, engine API, platform abstraction."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+# pure-Rust building blocks used by the Android-capable fallback engines
+image = { version = "0.25.6", default-features = false, features = ["png", "jpeg", "gif", "webp", "bmp", "tiff"] }
+zip = { version = "2", default-features = false, features = ["deflate"] }
+# PDFium is loaded at runtime from a shared library (see engine/external/pdfium.rs)
+libloading = "0.8"
+
+[dev-dependencies]
+tempfile = "3"
